@@ -200,6 +200,15 @@ t('有未答复的请求时不能继续走棋', () => {
   assert.equal(g.history.length, 2);
 });
 
+t('悔棋请求未答复时不能发起求和（避免两个请求并发）', () => {
+  const g = new Game([{ name: '甲' }, { name: '乙' }]).start();
+  g.move(0, sq(7, 7), sq(7, 4));   // 红方走棋后才有可悔棋的步骤
+  g.requestUndo(0);                // 红方请求悔棋，等待黑方答复
+  assert.equal(g.view(1).offers.undo, 0);
+  assert.throws(() => g.offerDraw(1), /先处理悔棋请求/);
+  assert.equal(g.view(0).offers.draw, null, '求和请求不应被写入');
+});
+
 /* ---------------- 悔棋 ---------------- */
 
 t('悔棋需要对方同意，撤销到自己上一步之前', () => {

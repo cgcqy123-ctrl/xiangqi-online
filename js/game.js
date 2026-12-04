@@ -135,6 +135,7 @@ export class Game {
     if (this.phase !== PHASE.PLAY) throw new Error('对局已经结束');
     if (!sideOfSeat(seat)) throw new Error('观战不能求和');
     if (this.offers.draw !== null) throw new Error('已经有一个求和请求在等回应');
+    if (this.offers.undo !== null) throw new Error('先处理悔棋请求');
     this.offers.draw = seat;
     return { ok: true };
   }

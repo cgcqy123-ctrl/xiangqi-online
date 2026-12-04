@@ -189,8 +189,8 @@ function hostOnHello(conn, name, existingSeat) {
 
   let seat = -1;
 
-  // 1) 同名重连：坐回 1 号位（对局中掉线也能回来）
-  if (S.lobbyPlayers[1].name === clean) seat = 1;
+  // 1) 同名且离线的玩家优先回座（在线玩家不可被同名顶替，防止会话劫持）
+  if (S.lobbyPlayers[1].name === clean && !S.lobbyPlayers[1].connected) seat = 1;
   // 2) 1 号位空着
   else if (!S.lobbyPlayers[1].name) seat = 1;
   // 3) 观战位
